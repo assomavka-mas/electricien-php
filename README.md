@@ -42,15 +42,25 @@ Puis ouvrir http://127.0.0.1:8000/
 - **Recommandé** : faire pointer la racine du (sous-)domaine sur le dossier `public/`.
 - Sinon : envoyer tout le dépôt dans la racine du domaine ; le `.htaccess` à la racine
   redirige vers `public/` et bloque l'accès à `src/` et `templates/`.
-- Pour une version de test sur un autre domaine, définir la variable d'environnement `SITE_URL`
-  (sinon les adresses canoniques et le sitemap pointent vers electricien.figiko.fr).
+
+## Version de test et indexation
+
+Seul le domaine `production_host` (`src/config.php`, electricien.figiko.fr) est indexable.
+Sur toute autre adresse (sous-domaine de test, ordinateur local), le site se protège automatiquement :
+`robots.txt` renvoie `Disallow: /`, chaque page porte `<meta name="robots" content="noindex">`
+et l'en-tête HTTP `X-Robots-Tag: noindex, nofollow`. À la mise en ligne sur electricien.figiko.fr,
+l'indexation s'active d'elle-même. `SITE_NOINDEX=1` permet de la bloquer aussi sur ce domaine.
+
+Recommandé en plus : protéger le sous-domaine de test par mot de passe
+(hPanel Hostinger → Sécurité → Protection par mot de passe des répertoires).
 
 ## Avancement de la migration
 
 - [x] Socle : routage, gabarit, SEO technique (canonical, Open Graph, sitemap, robots, 404)
 - [x] Données structurées `Electrician` (adresse, horaires, zone d'intervention)
 - [x] Page d'accueil
-- [ ] Pages services (5)
+- [x] Pages services (5) : fil d'Ariane, données structurées Service, appel à l'action, liens entre services
+- [x] Protection de la version de test contre l'indexation
 - [ ] Demande de devis (formulaire avec envoi par e-mail et anti-spam)
 - [ ] FAQ (données structurées FAQPage)
 - [ ] Blog et articles (nouvelles adresses + redirections 301)

@@ -15,6 +15,16 @@ function config(string $key): mixed
     return $GLOBALS['config'][$key] ?? null;
 }
 
+/** Le site peut-il être indexé ? Uniquement sur le domaine de production (voir config.php). */
+function is_indexable(): bool
+{
+    if (getenv('SITE_NOINDEX')) {
+        return false;
+    }
+    $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    return $host === config('production_host');
+}
+
 /** Échappe une valeur pour l'afficher dans du HTML. */
 function e(?string $value): string
 {
@@ -56,6 +66,10 @@ function redirect(string $location, int $status = 301): void
 function dispatch(string $path): void
 {
     $path = '/' . ltrim(rawurldecode($path), '/');
+
+    if (!is_indexable()) {
+        header('X-Robots-Tag: noindex, nofollow');
+    }
 
     if ($path === '/sitemap.xml') {
         send_sitemap();

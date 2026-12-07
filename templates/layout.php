@@ -11,7 +11,7 @@ $description = $page['description'];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title) ?></title>
     <meta name="description" content="<?= e($description) ?>">
-<?php if (!empty($page['noindex'])): ?>
+<?php if (!empty($page['noindex']) || !is_indexable()): ?>
     <meta name="robots" content="noindex, follow">
 <?php else: ?>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">

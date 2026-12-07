@@ -5,6 +5,9 @@ declare(strict_types=1);
 return [
     // Adresse publique du site, sans barre finale. Sur un sous-domaine de test, définir SITE_URL dans l'hébergement.
     'base_url'    => rtrim(getenv('SITE_URL') ?: 'https://electricien.figiko.fr', '/'),
+    // Seul ce domaine est indexé par les moteurs de recherche ; toute autre adresse (sous-domaine de test,
+    // ordinateur local) est automatiquement en « noindex ». SITE_NOINDEX=1 bloque aussi ce domaine.
+    'production_host' => 'electricien.figiko.fr',
     'site_name'   => 'Électricien Grand Angoulême et Charente',
     'brand'       => 'Figiko Électricien',
     'owner'       => 'William Aubert',

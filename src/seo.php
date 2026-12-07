@@ -57,14 +57,48 @@ function schema_website(): array
     ];
 }
 
+/** Fil d'Ariane d'une page service : Accueil › Services › page. */
+function schema_breadcrumb(array $page): array
+{
+    $items = [
+        ['Accueil', url('/')],
+        ['Services', url('/#services')],
+        [$page['menu_label'], url(page_path($page['slug']))],
+    ];
+    return [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => array_map(
+            fn (array $item, int $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $item[0], 'item' => $item[1]],
+            $items,
+            array_keys($items)
+        ),
+    ];
+}
+
+function schema_service(array $page): array
+{
+    return [
+        '@type'       => 'Service',
+        'name'        => $page['menu_label'],
+        'serviceType' => $page['menu_label'],
+        'description' => $page['description'],
+        'url'         => url(page_path($page['slug'])),
+        'image'       => url('/assets/img/' . $page['image'] . '.webp'),
+        'provider'    => schema_business(),
+        'areaServed'  => ['@type' => 'AdministrativeArea', 'name' => 'Charente'],
+    ];
+}
+
 /** Bloc JSON-LD pour les types demandés par la page (clé 'schema' dans pages.php). */
 function schema_json(array $page): string
 {
     $graph = [];
     foreach ($page['schema'] ?? [] as $type) {
         $graph[] = match ($type) {
-            'business' => schema_business(),
-            'website'  => schema_website(),
+            'business'   => schema_business(),
+            'website'    => schema_website(),
+            'breadcrumb' => schema_breadcrumb($page),
+            'service'    => schema_service($page),
         };
     }
     if (!$graph) {
@@ -100,6 +134,11 @@ function send_robots(): void
 {
     header('Content-Type: text/plain; charset=UTF-8');
     echo "User-agent: *\n";
+    if (!is_indexable()) {
+        // Version de test : rien ne doit être exploré ni indexé avant la mise en ligne officielle.
+        echo "Disallow: /\n";
+        return;
+    }
     echo "Allow: /\n\n";
     echo 'Sitemap: ', url('/sitemap.xml'), "\n";
 }

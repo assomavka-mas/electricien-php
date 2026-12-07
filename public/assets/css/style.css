@@ -293,6 +293,46 @@ p { margin: 0 0 1em; }
 .testimonial-name { font-size: 1rem; letter-spacing: 1px; font-weight: 700; }
 .testimonial-job { color: var(--yellow-light); font-size: .75rem; font-weight: 800; letter-spacing: .6px; line-height: 1.8; }
 
+/* ---------- Pages intérieures : bandeau de titre ---------- */
+.page-header { background: var(--light-bg); border-bottom: 4px solid var(--green); padding: clamp(28px, 5vw, 56px) 0; }
+.page-header h1 {
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+    text-transform: uppercase; letter-spacing: 1px; margin: 0;
+}
+.breadcrumb ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 .8rem; padding: 0; font-size: .82rem; color: var(--muted); }
+.breadcrumb li + li::before { content: "›"; margin: 0 .5em; }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--green); text-decoration: underline; }
+
+/* ---------- Pages services ---------- */
+.service-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 50px); align-items: start; }
+.service-image { border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, .12); }
+@media (min-width: 1025px) { .service-image { position: sticky; top: 100px; } }
+@media (max-width: 1024px) { .service-layout { grid-template-columns: minmax(0, 1fr); } .service-image { width: 100%; max-width: 640px; } }
+
+.prose { font-size: 1.03rem; color: #4a4a4a; }
+.prose strong { color: var(--dark); }
+.prose h2 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 1.5em; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: .4em; }
+.prose li::marker { color: var(--green); }
+.prose .lead { font-size: 1.15rem; font-weight: 600; color: var(--green); }
+
+.cta-band { background: var(--green); color: var(--white); padding: clamp(28px, 4vw, 44px) 0; }
+.cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.cta-text { margin: 0; font-size: clamp(1.1rem, .9rem + .8vw, 1.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-light { display: inline-flex; align-items: center; gap: .4rem; background: var(--white); color: var(--green); }
+.btn-light:hover, .btn-light:focus-visible { background: var(--yellow); color: var(--white); }
+
+.other-services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.other-services a {
+    display: flex; align-items: center; min-height: 64px; height: 100%; padding: 14px 18px;
+    border: 1px solid #e3e3e3; border-left: 4px solid var(--yellow); border-radius: var(--radius);
+    color: var(--dark); text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; font-size: .88rem;
+}
+.other-services a:hover, .other-services a:focus-visible { border-left-color: var(--green); color: var(--green); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
+
 /* ---------- Pied de page ---------- */
 .site-footer { background: #222; color: #bbb; font-size: .94rem; padding-top: 50px; }
 .site-footer a { color: #ddd; }

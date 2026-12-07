@@ -99,4 +99,24 @@ return [
         'schema'      => ['breadcrumb'],
         'priority'    => '0.6',
     ],
+
+    // Pages légales : non indexées (sans intérêt pour la recherche), hors sitemap.
+    'mentions-legales' => [
+        'template'    => 'legal',
+        'content'     => 'mentions-legales',
+        'h1'          => 'Mentions légales',
+        'title'       => 'Mentions légales | Figiko Électricien',
+        'description' => 'Mentions légales du site de William Aubert, électricien à Garat (Charente) : éditeur, hébergement, assurances professionnelles.',
+        'crumbs'      => [['Mentions légales', null]],
+        'noindex'     => true,
+    ],
+    'politique-de-confidentialite' => [
+        'template'    => 'legal',
+        'content'     => 'politique-de-confidentialite',
+        'h1'          => 'Politique de confidentialité',
+        'title'       => 'Politique de confidentialité | Figiko Électricien',
+        'description' => 'Données personnelles collectées par le formulaire de devis, durée de conservation, absence de cookies et exercice de vos droits.',
+        'crumbs'      => [['Politique de confidentialité', null]],
+        'noindex'     => true,
+    ],
 ];

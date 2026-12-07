@@ -43,6 +43,29 @@ return [
     'area_served' => ['Angoulême', 'Soyaux', 'Cognac', 'Garat', 'GrandAngoulême', 'Charente'],
     'price_range' => '€',
 
+    // Informations légales (attestation RNE et attestations d'assurance MAAF 2026).
+    // À mettre à jour chaque année avec la nouvelle attestation d'assurance.
+    'legal' => [
+        'name'        => 'William Aubert',
+        'status'      => 'Entrepreneur individuel (EI)',
+        'trade_name'  => 'AUBERT évo',
+        'siren'       => '984 874 750',
+        'siret'       => '984 874 750 00016',
+        'register'    => 'Registre national des entreprises (RNE), immatriculation du 23/02/2024',
+        'ape'         => '4321A – Travaux d’installation électrique dans tous locaux',
+        'insurer'     => 'MAAF Assurances SA, Chaban, 79180 Chauray',
+        'policy'      => '116031560 Z 001',
+        'policy_year' => '2026',
+        'policy_area' => 'France et Principauté de Monaco',
+        // Médiateur de la consommation : obligatoire pour les professionnels qui travaillent pour des particuliers.
+        'mediator'    => null,
+    ],
+    'host' => [
+        'name'    => 'Hostinger International Ltd',
+        'address' => '61 Lordou Vironos Street, 6023 Larnaca, Chypre',
+        'url'     => 'https://www.hostinger.fr',
+    ],
+
     'logo'     => '/assets/img/logo-figiko-electricien.webp',
     'og_image' => '/assets/img/og-electricien-figiko.jpg',
 ];

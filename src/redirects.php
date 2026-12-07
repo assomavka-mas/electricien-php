@@ -8,6 +8,9 @@ return [
     // Page « News&Conseils » : doublon de la page Mise en conformité, remplacée par la liste des articles.
     'nos-conseils-et-astuces-electricite-electricien' => '/blog/',
 
+    // Ancienne page WordPress (brouillon) de politique de confidentialité
+    'privacy-policy' => '/politique-de-confidentialite/',
+
     // Anciennes catégories WordPress
     'category/blog'                            => '/blog/',
     'category/newsconseils'                    => '/blog/',

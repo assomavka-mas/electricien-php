@@ -6,6 +6,7 @@ $address = config('address');
             <div>
                 <p class="footer-title"><?= e(config('owner')) ?> – <?= e(config('brand')) ?></p>
                 <p>Artisan électricien à Angoulême et dans toute la Charente (16).</p>
+                <p class="footer-insurance">Assurance responsabilité civile décennale : MAAF Assurances, contrat n° <?= e(config('legal')['policy']) ?>.</p>
             </div>
             <div>
                 <p class="footer-title">Contact</p>

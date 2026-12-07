@@ -393,6 +393,11 @@ p { margin: 0 0 1em; }
 .prose ol { padding-left: 1.4em; }
 .prose a { font-weight: 600; }
 
+/* ---------- Pages légales ---------- */
+.legal-content { max-width: 860px; }
+.legal-content .prose h2 { margin-top: 2em; }
+.legal-content .prose h2:first-child { margin-top: 0; }
+
 /* ---------- FAQ ---------- */
 .faq-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 50px); align-items: start; }
 @media (max-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, 1fr); } }
@@ -418,6 +423,7 @@ p { margin: 0 0 1em; }
 .site-footer a { color: #ddd; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--yellow); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 30px; padding-bottom: 30px; }
+.footer-insurance { font-size: .85rem; color: #999; }
 .footer-title { color: var(--white); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .5em; }
 .footer-bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;

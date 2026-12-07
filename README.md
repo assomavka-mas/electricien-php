@@ -75,4 +75,8 @@ Recommandé en plus : protéger le sous-domaine de test par mot de passe
 - [x] Demande de devis : formulaire envoyé par e-mail, anti-spam sans captcha (champ piège, délai minimum, jeton signé, 5 envois/heure/IP), page de remerciement
 - [x] FAQ : 10 questions réécrites (l'ancien texte était copié d'un autre site), accordéon accessible, données structurées FAQPage — contenu dans `src/faq.php`
 - [x] Blog : liste /blog/, 2 articles sous /blog/<slug>/ (données BlogPosting), redirections 301 des anciennes adresses, catégories et page « News&Conseils » — articles dans `src/posts.php` + `templates/posts/`
-- [ ] Mentions légales et politique de confidentialité
+- [x] Mentions légales et politique de confidentialité (données dans `src/config.php`, clé `legal`) — reste à indiquer le médiateur de la consommation
+
+## Chaque année
+
+- Mettre à jour le numéro et l'année de l'attestation d'assurance (`src/config.php`, clé `legal`).

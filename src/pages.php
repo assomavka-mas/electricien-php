@@ -82,4 +82,12 @@ return [
         'description' => 'Votre demande de devis a bien été envoyée.',
         'noindex'     => true,
     ],
+
+    'faq' => [
+        'template'    => 'faq',
+        'title'       => 'FAQ électricien : vos questions sur l’électricité | Charente',
+        'description' => 'Normes électriques, coupure de courant, fusibles, disjoncteurs, prises, tableau électrique : les réponses d’un électricien en Charente à vos questions.',
+        'schema'      => ['faq'],
+        'priority'    => '0.6',
+    ],
 ];

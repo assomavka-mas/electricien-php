@@ -73,6 +73,6 @@ Recommandé en plus : protéger le sous-domaine de test par mot de passe
 - [x] Pages services (5) : fil d'Ariane, données structurées Service, appel à l'action, liens entre services
 - [x] Protection de la version de test contre l'indexation
 - [x] Demande de devis : formulaire envoyé par e-mail, anti-spam sans captcha (champ piège, délai minimum, jeton signé, 5 envois/heure/IP), page de remerciement
-- [ ] FAQ (données structurées FAQPage)
+- [x] FAQ : 10 questions réécrites (l'ancien texte était copié d'un autre site), accordéon accessible, données structurées FAQPage — contenu dans `src/faq.php`
 - [ ] Blog et articles (nouvelles adresses + redirections 301)
 - [ ] Mentions légales et politique de confidentialité

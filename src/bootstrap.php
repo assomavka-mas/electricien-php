@@ -7,6 +7,7 @@ const ROOT_DIR = __DIR__ . '/..';
 $GLOBALS['config']    = require __DIR__ . '/config.php';
 $GLOBALS['pages']     = require __DIR__ . '/pages.php';
 $GLOBALS['redirects'] = require __DIR__ . '/redirects.php';
+$GLOBALS['faq']       = require __DIR__ . '/faq.php';
 
 require __DIR__ . '/seo.php';
 require __DIR__ . '/form.php';

@@ -373,6 +373,26 @@ p { margin: 0 0 1em; }
 .aside-urgent .aside-title { color: var(--white); }
 .btn-block { display: flex; justify-content: center; width: 100%; }
 
+/* ---------- FAQ ---------- */
+.faq-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 50px); align-items: start; }
+@media (max-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, 1fr); } }
+.faq-list { display: grid; gap: 12px; }
+.faq-item { border: 1px solid #e3e3e3; border-left: 4px solid var(--yellow); border-radius: var(--radius); background: var(--white); }
+.faq-item[open] { border-left-color: var(--green); box-shadow: 0 6px 14px rgba(0, 0, 0, .06); }
+.faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 16px 20px; cursor: pointer; list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+    content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--light-bg); color: var(--green); font-size: 1.3rem; font-weight: 700; line-height: 1;
+}
+.faq-item[open] summary::after { content: "−"; background: var(--green); color: var(--white); }
+.faq-item summary h2 { font-size: clamp(1rem, .95rem + .3vw, 1.15rem); margin: 0; text-transform: none; letter-spacing: 0; }
+.faq-item summary:hover h2 { color: var(--green); }
+.faq-answer { padding: 0 20px 6px; }
+
 /* ---------- Pied de page ---------- */
 .site-footer { background: #222; color: #bbb; font-size: .94rem; padding-top: 50px; }
 .site-footer a { color: #ddd; }

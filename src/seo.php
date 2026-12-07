@@ -89,6 +89,21 @@ function schema_service(array $page): array
     ];
 }
 
+function schema_faq(): array
+{
+    return [
+        '@type'      => 'FAQPage',
+        'mainEntity' => array_map(fn (array $item) => [
+            '@type'          => 'Question',
+            'name'           => $item['q'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text'  => trim(preg_replace('/\s+/', ' ', strip_tags($item['a']))),
+            ],
+        ], $GLOBALS['faq']),
+    ];
+}
+
 /** Bloc JSON-LD pour les types demandés par la page (clé 'schema' dans pages.php). */
 function schema_json(array $page): string
 {
@@ -99,6 +114,7 @@ function schema_json(array $page): string
             'website'    => schema_website(),
             'breadcrumb' => schema_breadcrumb($page),
             'service'    => schema_service($page),
+            'faq'        => schema_faq(),
         };
     }
     if (!$graph) {

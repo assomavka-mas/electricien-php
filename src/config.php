@@ -15,7 +15,7 @@ return [
 
     'phone'         => '+33626425769',
     'phone_display' => '06 26 42 57 69',
-    'email'         => 'william.aubert.evo@gmail.com',
+    'email'         => 'contact@figiko.fr',
 
     // Formulaire de devis : destinataire des demandes et adresse d'expédition.
     // Chez Hostinger, l'expéditeur doit être une boîte e-mail existante du domaine (à créer dans hPanel).

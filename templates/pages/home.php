@@ -41,7 +41,7 @@ $maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($a
         <div class="prose-strong">
             <p>Vous êtes à la recherche d’un électricien pour une intervention chez vous ? Quelle que soit l’intervention à réaliser, William Aubert est disponible à proximité de chez vous pour des travaux d’urgence, des projets d’envergure ou plus modestes.</p>
             <p>Besoin d’un électricien fiable en Charente (16) ? J’interviens rapidement à Angoulême, Cognac, Soyaux et dans tout le département pour tous vos travaux électriques : dépannage en urgence, installation de tableaux électriques, rénovation, mise aux normes et recherche de pannes.</p>
-            <p>Artisan électricien indépendant, je vous propose un service personnalisé, transparent et efficace. Devis gratuit et intervention rapide, 24h/24 et 7j/7. Votre sécurité et votre satisfaction sont ma priorité.</p>
+            <p>Artisan électricien indépendant, je vous propose un service personnalisé, transparent et efficace. Devis gratuit et intervention rapide, du lundi au samedi de 7 h à 20 h. Votre sécurité et votre satisfaction sont ma priorité.</p>
             <p>Contactez-moi dès maintenant pour un dépannage électrique, une installation ou un conseil !</p>
         </div>
         <div class="two-lists">
@@ -84,7 +84,7 @@ $maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($a
                 <li><?= icon('map') ?><span><?= e($address['street']) ?><br><?= e($address['postal'] . ' ' . $address['city']) ?></span></li>
                 <li><?= icon('phone') ?><a href="tel:<?= e(config('phone')) ?>"><?= e(config('phone_display')) ?></a></li>
                 <li><?= icon('mail') ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></li>
-                <li><?= icon('clock') ?><span>Du lundi au samedi, de 9 h à 17 h</span></li>
+                <li><?= icon('clock') ?><span><?= e(config('hours_days') . ', ' . config('hours_time')) ?></span></li>
             </ul>
         </div>
     </div>

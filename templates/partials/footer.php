@@ -18,7 +18,7 @@ $address = config('address');
             </div>
             <div>
                 <p class="footer-title">Horaires</p>
-                <p>Du lundi au samedi<br>de 9 h à 17 h</p>
+                <p><?= e(config('hours_days')) ?><br><?= e(config('hours_time')) ?></p>
             </div>
         </div>
         <div class="container footer-bottom">

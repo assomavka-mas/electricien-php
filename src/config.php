@@ -34,9 +34,12 @@ return [
     // Jours au format schema.org, heures au format HH:MM.
     'opening_hours' => [
         'days'  => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        'opens' => '09:00',
-        'closes' => '17:00',
+        'opens' => '07:00',
+        'closes' => '20:00',
     ],
+    // Mêmes horaires, en toutes lettres pour l'affichage (pied de page, accueil).
+    'hours_days' => 'Du lundi au samedi',
+    'hours_time' => 'de 7 h à 20 h',
     'area_served' => ['Angoulême', 'Soyaux', 'Cognac', 'Garat', 'GrandAngoulême', 'Charente'],
     'price_range' => '€',
 

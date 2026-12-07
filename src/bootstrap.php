@@ -1,0 +1,97 @@
+<?php
+// Point de départ commun : configuration, fonctions utilitaires et routage.
+declare(strict_types=1);
+
+const ROOT_DIR = __DIR__ . '/..';
+
+$GLOBALS['config']    = require __DIR__ . '/config.php';
+$GLOBALS['pages']     = require __DIR__ . '/pages.php';
+$GLOBALS['redirects'] = require __DIR__ . '/redirects.php';
+
+require __DIR__ . '/seo.php';
+
+function config(string $key): mixed
+{
+    return $GLOBALS['config'][$key] ?? null;
+}
+
+/** Échappe une valeur pour l'afficher dans du HTML. */
+function e(?string $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Adresse absolue d'une page, ex. url('/faq/'). */
+function url(string $path = '/'): string
+{
+    return config('base_url') . $path;
+}
+
+/** Chemin d'un fichier statique avec sa date de modification, pour vider le cache du navigateur après une mise à jour. */
+function asset(string $path): string
+{
+    $file = ROOT_DIR . '/public' . $path;
+    return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
+}
+
+/** Chemin public d'une page à partir de sa clé dans pages.php. */
+function page_path(string $slug): string
+{
+    return $slug === '' ? '/' : '/' . $slug . '/';
+}
+
+function render(string $template, array $page, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: text/html; charset=UTF-8');
+    $content_template = ROOT_DIR . '/templates/pages/' . $template . '.php';
+    require ROOT_DIR . '/templates/layout.php';
+}
+
+function redirect(string $location, int $status = 301): void
+{
+    header('Location: ' . $location, true, $status);
+}
+
+function dispatch(string $path): void
+{
+    $path = '/' . ltrim(rawurldecode($path), '/');
+
+    if ($path === '/sitemap.xml') {
+        send_sitemap();
+        return;
+    }
+    if ($path === '/robots.txt') {
+        send_robots();
+        return;
+    }
+
+    $slug = trim($path, '/');
+
+    if ($slug === 'index.php') {
+        redirect('/');
+        return;
+    }
+    if (isset($GLOBALS['redirects'][$slug])) {
+        redirect($GLOBALS['redirects'][$slug]);
+        return;
+    }
+
+    if (isset($GLOBALS['pages'][$slug])) {
+        // Une seule adresse par page, avec la barre finale comme sur l'ancien site WordPress.
+        if ($path !== page_path($slug)) {
+            redirect(page_path($slug));
+            return;
+        }
+        $page = $GLOBALS['pages'][$slug] + ['slug' => $slug];
+        render($page['template'], $page);
+        return;
+    }
+
+    render('404', [
+        'slug'        => $slug,
+        'title'       => 'Page introuvable | ' . config('brand'),
+        'description' => "Cette page n'existe pas ou a été déplacée.",
+        'noindex'     => true,
+    ], 404);
+}

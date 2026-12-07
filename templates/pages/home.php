@@ -1,0 +1,107 @@
+<?php
+$services = [
+    ['/installation-prises/', 'Installation prises', 'installation-prises', 'Installation de prises électriques par un électricien en Charente'],
+    ['/remplacement-tableau-electrique/', 'Remplacement tableau électrique', 'remplacement-tableau-electrique', 'Remplacement de tableau électrique à Angoulême'],
+    ['/mise-en-conformite-de-vos-installations-electriques/', 'Mise en conformité', 'mise-en-conformite', 'Mise en conformité d’une installation électrique'],
+    ['/recherche-de-panne-electrique/', 'Recherche de panne électrique', 'recherche-de-panne', 'Électricien mesurant une installation pour une recherche de panne'],
+    ['/tirage-et-remplacement-de-ligne-electrique/', 'Tirage de ligne électrique', 'tirage-de-ligne-electrique', 'Tirage et remplacement de ligne électrique'],
+    ['/nos-conseils-et-astuces-electricite-electricien/', 'Blog', 'conseils-electricien', 'Conseils et astuces d’un électricien'],
+];
+$address = config('address');
+$maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address['street'] . ', ' . $address['postal'] . ' ' . $address['city']);
+?>
+<section class="hero bg-section" style="--bg: url('<?= e(asset('/assets/img/hero-electricien-charente.webp')) ?>')">
+    <div class="container narrow">
+        <p class="hero-kicker">Professionnel certifié et expérimenté</p>
+        <p class="hero-name">William Aubert<span>Qualité électricité</span></p>
+        <a class="btn btn-yellow btn-lg" href="/demande-un-devis/">Contactez-moi !</a>
+        <h1 class="hero-title">Électricien en Charente : dépannage, installation et rénovation électrique</h1>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="container">
+        <h2 class="section-title">Services proposés</h2>
+        <ul class="service-grid">
+<?php foreach ($services as [$href, $label, $img, $alt]): ?>
+            <li>
+                <a class="service-card" href="<?= e($href) ?>">
+                    <img src="<?= e(asset('/assets/img/' . $img . '.webp')) ?>" alt="<?= e($alt) ?>" width="640" height="537" loading="lazy" decoding="async">
+                    <span><?= e($label) ?></span>
+                </a>
+            </li>
+<?php endforeach; ?>
+        </ul>
+    </div>
+</section>
+
+<section class="section section-green">
+    <div class="container">
+        <h2 class="section-title">J’effectue de nombreuses prestations comme :</h2>
+        <div class="prose-strong">
+            <p>Vous êtes à la recherche d’un électricien pour une intervention chez vous ? Quelle que soit l’intervention à réaliser, William Aubert est disponible à proximité de chez vous pour des travaux d’urgence, des projets d’envergure ou plus modestes.</p>
+            <p>Besoin d’un électricien fiable en Charente (16) ? J’interviens rapidement à Angoulême, Cognac, Soyaux et dans tout le département pour tous vos travaux électriques : dépannage en urgence, installation de tableaux électriques, rénovation, mise aux normes et recherche de pannes.</p>
+            <p>Artisan électricien indépendant, je vous propose un service personnalisé, transparent et efficace. Devis gratuit et intervention rapide, 24h/24 et 7j/7. Votre sécurité et votre satisfaction sont ma priorité.</p>
+            <p>Contactez-moi dès maintenant pour un dépannage électrique, une installation ou un conseil !</p>
+        </div>
+        <div class="two-lists">
+            <ul>
+                <li>La pose d’un disjoncteur.</li>
+                <li>L’installation de prises électriques.</li>
+                <li>La rénovation électrique de votre habitation ou sa remise aux normes.</li>
+            </ul>
+            <ul>
+                <li>La maintenance des équipements électriques.</li>
+                <li>Pose d’un luminaire.</li>
+                <li>Changement d’ampoule.</li>
+                <li>Le tirage de lignes hautes et basses tensions.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="urgence bg-section" style="--bg: url('<?= e(asset('/assets/img/depannage-urgence.webp')) ?>')">
+    <div class="container urgence-inner">
+        <h2 class="urgence-title">Électricien Charente (16) <span>Dépannage d’électricité en urgence</span></h2>
+        <hr>
+        <p>Un artisan électricien en Charente en qui vous pouvez avoir confiance.</p>
+        <p>Notre entreprise d’électricité mise sur la qualité de ses services et sur la transparence des prix.</p>
+        <p>Véritable artisan électricien fiable &amp; honnête dès 60&nbsp;€.</p>
+        <a class="btn btn-yellow" href="/demande-un-devis/">Demander un devis</a>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Intervention sur Angoulême !</h2>
+        <div class="contact-grid">
+            <div class="zone-card">
+                <p class="zone-title">Zone d’intervention</p>
+                <p>Angoulême, Soyaux, Garat, Cognac et l’ensemble de la Charente (16).</p>
+                <a class="btn btn-outline" href="<?= e($maps_url) ?>" target="_blank" rel="noopener">Voir sur Google Maps</a>
+            </div>
+            <ul class="contact-list">
+                <li><?= icon('map') ?><span><?= e($address['street']) ?><br><?= e($address['postal'] . ' ' . $address['city']) ?></span></li>
+                <li><?= icon('phone') ?><a href="tel:<?= e(config('phone')) ?>"><?= e(config('phone_display')) ?></a></li>
+                <li><?= icon('mail') ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></li>
+                <li><?= icon('clock') ?><span>Du lundi au samedi, de 9 h à 17 h</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="avis bg-section" style="--bg: url('<?= e(asset('/assets/img/avis-clients.webp')) ?>')">
+    <div class="container narrow">
+        <h2 class="section-title">Avis</h2>
+        <figure class="testimonial">
+            <span class="testimonial-avatar" aria-hidden="true">LP</span>
+            <blockquote>
+                <p>Bon électricien dans la recherche de panne, intervention rapide pour pouvoir fonctionner pour ce service puis modification de l’installation le lendemain, au top ! Merci</p>
+            </blockquote>
+            <figcaption>
+                <span class="testimonial-name">Le Palace</span>
+                <span class="testimonial-job">Restaurateur</span>
+            </figcaption>
+        </figure>
+    </div>
+</section>

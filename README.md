@@ -1,2 +1,57 @@
 # electricien-php
 Migration du site electricien.figiko.fr de WordPress Elementor vers une architecture PHP indépendante.
+
+Site en PHP simple, sans base de données ni framework. Le design reprend celui du site Elementor
+(couleurs, polices Oswald / Roboto / Oxygen, disposition des sections).
+
+## Structure
+
+```
+public/            Racine web (seul dossier accessible depuis Internet)
+  index.php        Contrôleur frontal : toutes les adresses passent par lui
+  .htaccess        Réécriture d'adresses, HTTPS, en-têtes de sécurité, cache
+  assets/          CSS, JS, polices (hébergées localement) et images WebP
+src/
+  config.php       Coordonnées de l'entreprise (téléphone, adresse, horaires…)
+  pages.php        Liste des pages : adresse, gabarit, titre et description SEO
+  redirects.php    Redirections 301 des anciennes adresses WordPress
+  seo.php          Données structurées schema.org, sitemap.xml, robots.txt
+  bootstrap.php    Fonctions communes et routage
+templates/
+  layout.php       Squelette HTML commun (balises meta, Open Graph)
+  partials/        En-tête, pied de page, icônes SVG
+  pages/           Une page = un fichier
+```
+
+## Ajouter une page
+
+1. Créer `templates/pages/nom.php` avec le contenu.
+2. Ajouter l'entrée dans `src/pages.php` (adresse, gabarit, titre, description).
+3. La page apparaît automatiquement dans `/sitemap.xml`.
+
+## Tester en local
+
+```
+php -S 127.0.0.1:8000 -t public public/index.php
+```
+
+Puis ouvrir http://127.0.0.1:8000/
+
+## Mise en ligne (Hostinger)
+
+- **Recommandé** : faire pointer la racine du (sous-)domaine sur le dossier `public/`.
+- Sinon : envoyer tout le dépôt dans la racine du domaine ; le `.htaccess` à la racine
+  redirige vers `public/` et bloque l'accès à `src/` et `templates/`.
+- Pour une version de test sur un autre domaine, définir la variable d'environnement `SITE_URL`
+  (sinon les adresses canoniques et le sitemap pointent vers electricien.figiko.fr).
+
+## Avancement de la migration
+
+- [x] Socle : routage, gabarit, SEO technique (canonical, Open Graph, sitemap, robots, 404)
+- [x] Données structurées `Electrician` (adresse, horaires, zone d'intervention)
+- [x] Page d'accueil
+- [ ] Pages services (5)
+- [ ] Demande de devis (formulaire avec envoi par e-mail et anti-spam)
+- [ ] FAQ (données structurées FAQPage)
+- [ ] Blog et articles (nouvelles adresses + redirections 301)
+- [ ] Mentions légales et politique de confidentialité

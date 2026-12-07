@@ -1,0 +1,37 @@
+<?php
+// Données de l'entreprise : utilisées dans les pages, le pied de page et les données structurées (schema.org).
+declare(strict_types=1);
+
+return [
+    // Adresse publique du site, sans barre finale. Sur un sous-domaine de test, définir SITE_URL dans l'hébergement.
+    'base_url'    => rtrim(getenv('SITE_URL') ?: 'https://electricien.figiko.fr', '/'),
+    'site_name'   => 'Électricien Grand Angoulême et Charente',
+    'brand'       => 'Figiko Électricien',
+    'owner'       => 'William Aubert',
+    'description' => "Besoin d'un électricien qualifié ? William Aubert propose l'installation, la rénovation et le dépannage électrique pour particuliers et professionnels à Angoulême et en Charente. Devis gratuit.",
+
+    'phone'         => '+33626425769',
+    'phone_display' => '06 26 42 57 69',
+    'email'         => 'william.aubert.evo@gmail.com',
+
+    'address' => [
+        'street'  => '10 Les Hauts de Neuillac',
+        'postal'  => '16410',
+        'city'    => 'Garat',
+        'region'  => 'Charente',
+        'country' => 'FR',
+    ],
+    'geo' => ['lat' => 45.617889612517466, 'lng' => 0.2661421741094301],
+
+    // Jours au format schema.org, heures au format HH:MM.
+    'opening_hours' => [
+        'days'  => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        'opens' => '09:00',
+        'closes' => '17:00',
+    ],
+    'area_served' => ['Angoulême', 'Soyaux', 'Cognac', 'Garat', 'GrandAngoulême', 'Charente'],
+    'price_range' => '€',
+
+    'logo'     => '/assets/img/logo-figiko-electricien.webp',
+    'og_image' => '/assets/img/og-electricien-figiko.jpg',
+];

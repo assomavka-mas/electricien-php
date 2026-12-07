@@ -17,6 +17,11 @@ return [
     'phone_display' => '06 26 42 57 69',
     'email'         => 'william.aubert.evo@gmail.com',
 
+    // Formulaire de devis : destinataire des demandes et adresse d'expédition.
+    // Chez Hostinger, l'expéditeur doit être une boîte e-mail existante du domaine (à créer dans hPanel).
+    'mail_to'   => getenv('MAIL_TO') ?: 'william.aubert.evo@gmail.com',
+    'mail_from' => getenv('MAIL_FROM') ?: 'contact@figiko.fr',
+
     'address' => [
         'street'  => '10 Les Hauts de Neuillac',
         'postal'  => '16410',

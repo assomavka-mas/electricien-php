@@ -43,6 +43,17 @@ Puis ouvrir http://127.0.0.1:8000/
 - Sinon : envoyer tout le dépôt dans la racine du domaine ; le `.htaccess` à la racine
   redirige vers `public/` et bloque l'accès à `src/` et `templates/`.
 
+## Formulaire de devis : configuration e-mail
+
+Les demandes sont envoyées par la fonction `mail()` de PHP à `mail_to` (`src/config.php`).
+Chez Hostinger, l'adresse d'expédition `mail_from` doit être **une boîte e-mail existante du domaine**
+(à créer dans hPanel → E-mails), sinon les messages sont bloqués. Les deux adresses peuvent aussi être
+définies par les variables `MAIL_TO` et `MAIL_FROM`.
+
+Le dossier `storage/` (hors Git, inaccessible depuis Internet) contient la clé secrète des jetons,
+créée automatiquement, et les compteurs anti-spam (adresses IP hachées, effacées après 2 h).
+Aucune demande n'est enregistrée sur le serveur : elles partent uniquement par e-mail.
+
 ## Version de test et indexation
 
 Seul le domaine `production_host` (`src/config.php`, electricien.figiko.fr) est indexable.
@@ -61,7 +72,7 @@ Recommandé en plus : protéger le sous-domaine de test par mot de passe
 - [x] Page d'accueil
 - [x] Pages services (5) : fil d'Ariane, données structurées Service, appel à l'action, liens entre services
 - [x] Protection de la version de test contre l'indexation
-- [ ] Demande de devis (formulaire avec envoi par e-mail et anti-spam)
+- [x] Demande de devis : formulaire envoyé par e-mail, anti-spam sans captcha (champ piège, délai minimum, jeton signé, 5 envois/heure/IP), page de remerciement
 - [ ] FAQ (données structurées FAQPage)
 - [ ] Blog et articles (nouvelles adresses + redirections 301)
 - [ ] Mentions légales et politique de confidentialité

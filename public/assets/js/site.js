@@ -21,3 +21,9 @@
         if (event.key === 'Escape') setOpen(false);
     });
 })();
+
+// Formulaire de devis : en cas d'erreur, placer le focus sur le message pour le signaler immédiatement.
+(function () {
+    var alert = document.getElementById('form-alert');
+    if (alert) alert.focus();
+})();

@@ -9,6 +9,7 @@ $GLOBALS['pages']     = require __DIR__ . '/pages.php';
 $GLOBALS['redirects'] = require __DIR__ . '/redirects.php';
 
 require __DIR__ . '/seo.php';
+require __DIR__ . '/form.php';
 
 function config(string $key): mixed
 {
@@ -98,7 +99,14 @@ function dispatch(string $path): void
             return;
         }
         $page = $GLOBALS['pages'][$slug] + ['slug' => $slug];
-        render($page['template'], $page);
+        // Page avec traitement (formulaire) : le gestionnaire peut répondre lui-même (redirection).
+        if (isset($page['handler'])) {
+            $page['form'] = ($page['handler'])($page);
+            if ($page['form'] === null) {
+                return;
+            }
+        }
+        render($page['template'], $page, http_response_code() ?: 200);
         return;
     }
 

@@ -68,4 +68,18 @@ return [
         'description' => 'Mise en conformité et rénovation électrique de maisons, appartements et locaux professionnels en Charente. Pré-visite et devis gratuits.',
         'schema'      => ['breadcrumb', 'service'],
     ],
+
+    'demande-un-devis' => [
+        'template'    => 'devis',
+        'handler'     => 'handle_quote_form',
+        'title'       => 'Demande de devis électricien gratuit à Angoulême, Charente',
+        'description' => 'Demandez un devis gratuit à William Aubert, électricien en Charente : dépannage, tableau électrique, prises, mise aux normes. Réponse rapide.',
+        'priority'    => '0.9',
+    ],
+    'demande-un-devis/merci' => [
+        'template'    => 'merci',
+        'title'       => 'Demande envoyée | Figiko Électricien',
+        'description' => 'Votre demande de devis a bien été envoyée.',
+        'noindex'     => true,
+    ],
 ];

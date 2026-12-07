@@ -74,5 +74,5 @@ Recommandé en plus : protéger le sous-domaine de test par mot de passe
 - [x] Protection de la version de test contre l'indexation
 - [x] Demande de devis : formulaire envoyé par e-mail, anti-spam sans captcha (champ piège, délai minimum, jeton signé, 5 envois/heure/IP), page de remerciement
 - [x] FAQ : 10 questions réécrites (l'ancien texte était copié d'un autre site), accordéon accessible, données structurées FAQPage — contenu dans `src/faq.php`
-- [ ] Blog et articles (nouvelles adresses + redirections 301)
+- [x] Blog : liste /blog/, 2 articles sous /blog/<slug>/ (données BlogPosting), redirections 301 des anciennes adresses, catégories et page « News&Conseils » — articles dans `src/posts.php` + `templates/posts/`
 - [ ] Mentions légales et politique de confidentialité

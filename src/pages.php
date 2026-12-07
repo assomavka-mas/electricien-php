@@ -90,4 +90,13 @@ return [
         'schema'      => ['faq'],
         'priority'    => '0.6',
     ],
+
+    'blog' => [
+        'template'    => 'blog',
+        'title'       => 'Blog et conseils d’électricien | Figiko Électricien Charente',
+        'description' => 'Conseils et articles de William Aubert, électricien à Angoulême : mise aux normes, prises électriques, sécurité et rénovation de votre installation.',
+        'crumbs'      => [['Blog', null]],
+        'schema'      => ['breadcrumb'],
+        'priority'    => '0.6',
+    ],
 ];

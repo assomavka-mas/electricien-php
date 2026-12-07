@@ -19,7 +19,7 @@ $description = $page['description'];
 <?php endif; ?>
 
     <meta property="og:locale" content="fr_FR">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>">
     <meta property="og:site_name" content="<?= e(config('site_name')) ?>">
     <meta property="og:title" content="<?= e($title) ?>">
     <meta property="og:description" content="<?= e($description) ?>">

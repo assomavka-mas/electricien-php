@@ -8,6 +8,21 @@ $GLOBALS['config']    = require __DIR__ . '/config.php';
 $GLOBALS['pages']     = require __DIR__ . '/pages.php';
 $GLOBALS['redirects'] = require __DIR__ . '/redirects.php';
 $GLOBALS['faq']       = require __DIR__ . '/faq.php';
+$GLOBALS['posts']     = require __DIR__ . '/posts.php';
+
+// Chaque article devient une page /blog/<slug>/ ; ses anciennes adresses WordPress redirigent vers elle.
+foreach ($GLOBALS['posts'] as $post_slug => $post) {
+    $GLOBALS['pages']['blog/' . $post_slug] = $post + [
+        'template' => 'post',
+        'content'  => $post_slug,
+        'schema'   => ['breadcrumb', 'article'],
+        'crumbs'   => [['Blog', '/blog/'], [$post['h1'], null]],
+        'og_type'  => 'article',
+    ];
+    foreach ($post['old_urls'] ?? [] as $old) {
+        $GLOBALS['redirects'][$old] = '/blog/' . $post_slug . '/';
+    }
+}
 
 require __DIR__ . '/seo.php';
 require __DIR__ . '/form.php';
@@ -44,6 +59,14 @@ function asset(string $path): string
 {
     $file = ROOT_DIR . '/public' . $path;
     return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
+}
+
+/** Date AAAA-MM-JJ en toutes lettres, ex. « 26 octobre 2024 ». */
+function date_fr(string $date): string
+{
+    $months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    [$y, $m, $d] = array_map('intval', explode('-', $date));
+    return $d . ' ' . $months[$m - 1] . ' ' . $y;
 }
 
 /** Chemin public d'une page à partir de sa clé dans pages.php. */

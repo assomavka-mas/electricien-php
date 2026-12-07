@@ -373,6 +373,26 @@ p { margin: 0 0 1em; }
 .aside-urgent .aside-title { color: var(--white); }
 .btn-block { display: flex; justify-content: center; width: 100%; }
 
+/* ---------- Blog ---------- */
+.post-meta { margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
+.post-grid { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.post-card { height: 100%; }
+.post-card-link {
+    display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--text);
+    border: 1px solid #e3e3e3; border-radius: var(--radius); overflow: hidden; background: var(--white);
+    transition: box-shadow .2s, transform .2s;
+}
+.post-card-link img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: center 25%; }
+.post-card-body { display: flex; flex-direction: column; gap: .5rem; padding: 20px 22px 24px; flex: 1; }
+.post-card-body time { font-size: .82rem; color: var(--muted); }
+.post-card-body h2 { font-size: 1.15rem; margin: 0; }
+.post-card-body p { margin: 0; }
+.post-more { margin-top: auto; padding-top: .5rem; color: var(--green); font-weight: 700; text-transform: uppercase; font-size: .82rem; letter-spacing: 1px; }
+.post-card-link:hover, .post-card-link:focus-visible { box-shadow: 0 10px 22px rgba(0, 0, 0, .1); transform: translateY(-3px); }
+.post-card-link:hover h2, .post-card-link:focus-visible h2 { color: var(--green); }
+.prose ol { padding-left: 1.4em; }
+.prose a { font-weight: 600; }
+
 /* ---------- FAQ ---------- */
 .faq-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 50px); align-items: start; }
 @media (max-width: 1024px) { .faq-layout { grid-template-columns: minmax(0, 1fr); } }

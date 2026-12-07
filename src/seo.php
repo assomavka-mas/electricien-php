@@ -57,14 +57,19 @@ function schema_website(): array
     ];
 }
 
-/** Fil d'Ariane d'une page service : Accueil › Services › page. */
+/** Fil d'Ariane : clé 'crumbs' de la page, sinon Accueil › Services › page (pages services). */
+function breadcrumb_items(array $page): array
+{
+    $crumbs = $page['crumbs'] ?? [['Services', '/#services'], [$page['menu_label'] ?? $page['h1'], null]];
+    return array_merge([['Accueil', '/']], $crumbs);
+}
+
 function schema_breadcrumb(array $page): array
 {
-    $items = [
-        ['Accueil', url('/')],
-        ['Services', url('/#services')],
-        [$page['menu_label'], url(page_path($page['slug']))],
-    ];
+    $items = array_map(
+        fn (array $c) => [$c[0], url($c[1] ?? page_path($page['slug']))],
+        breadcrumb_items($page)
+    );
     return [
         '@type' => 'BreadcrumbList',
         'itemListElement' => array_map(
@@ -72,6 +77,22 @@ function schema_breadcrumb(array $page): array
             $items,
             array_keys($items)
         ),
+    ];
+}
+
+function schema_article(array $page): array
+{
+    return [
+        '@type'            => 'BlogPosting',
+        'headline'         => $page['h1'],
+        'description'      => $page['description'],
+        'image'            => url('/assets/img/' . $page['image'] . '.webp'),
+        'datePublished'    => $page['date'],
+        'dateModified'     => $page['updated'] ?? $page['date'],
+        'inLanguage'       => 'fr-FR',
+        'mainEntityOfPage' => url(page_path($page['slug'])),
+        'author'           => ['@type' => 'Person', 'name' => config('owner')],
+        'publisher'        => ['@type' => 'Organization', 'name' => config('brand'), 'logo' => url(config('logo'))],
     ];
 }
 
@@ -115,6 +136,7 @@ function schema_json(array $page): string
             'breadcrumb' => schema_breadcrumb($page),
             'service'    => schema_service($page),
             'faq'        => schema_faq(),
+            'article'    => schema_article($page),
         };
     }
     if (!$graph) {
@@ -136,7 +158,13 @@ function send_sitemap(): void
         if (!empty($page['noindex'])) {
             continue;
         }
-        $file = ROOT_DIR . '/templates/pages/' . $page['template'] . '.php';
+        // Date de modification : fichier du texte (service, article) ou, à défaut, gabarit de la page.
+        $file = match ($page['template']) {
+            'service' => ROOT_DIR . '/templates/services/' . $page['content'] . '.php',
+            'post'    => ROOT_DIR . '/templates/posts/' . $page['content'] . '.php',
+            'faq'     => ROOT_DIR . '/src/faq.php',
+            default   => ROOT_DIR . '/templates/pages/' . $page['template'] . '.php',
+        };
         echo "  <url>\n";
         echo '    <loc>', e(url(page_path((string) $slug))), "</loc>\n";
         echo '    <lastmod>', date('Y-m-d', filemtime($file)), "</lastmod>\n";

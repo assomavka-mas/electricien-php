@@ -5,7 +5,7 @@ $services = [
     ['/mise-en-conformite-de-vos-installations-electriques/', 'Mise en conformité', 'mise-en-conformite', 'Mise en conformité d’une installation électrique'],
     ['/recherche-de-panne-electrique/', 'Recherche de panne électrique', 'recherche-de-panne', 'Électricien mesurant une installation pour une recherche de panne'],
     ['/tirage-et-remplacement-de-ligne-electrique/', 'Tirage de ligne électrique', 'tirage-de-ligne-electrique', 'Tirage et remplacement de ligne électrique'],
-    ['/nos-conseils-et-astuces-electricite-electricien/', 'Blog', 'conseils-electricien', 'Conseils et astuces d’un électricien'],
+    ['/blog/', 'Blog', 'conseils-electricien', 'Conseils et astuces d’un électricien'],
 ];
 $address = config('address');
 $maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address['street'] . ', ' . $address['postal'] . ' ' . $address['city']);

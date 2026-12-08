@@ -23,7 +23,7 @@ $address = config('address');
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>© <?= date('Y') ?> <?= e(config('owner')) ?></p>
+            <p>© <?= date('Y') ?> <?= e(config('owner')) ?> · Site réalisé par <?= e(config('site_author')) ?></p>
             <ul>
                 <li><a href="/mentions-legales/">Mentions légales</a></li>
                 <li><a href="/politique-de-confidentialite/">Politique de confidentialité</a></li>

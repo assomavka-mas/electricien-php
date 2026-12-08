@@ -11,6 +11,7 @@ return [
     'site_name'   => 'Électricien Grand Angoulême et Charente',
     'brand'       => 'FiGiKO Électricien',
     'owner'       => 'William Aubert',
+    'site_author' => 'Larysa MAS',
     'description' => "Besoin d'un électricien qualifié ? William Aubert propose l'installation, la rénovation et le dépannage électrique pour particuliers et professionnels à Angoulême et en Charente. Devis gratuit.",
 
     'phone'         => '+33626425769',

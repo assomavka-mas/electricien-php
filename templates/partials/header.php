@@ -14,7 +14,7 @@ $current = page_path($page['slug']);
         <div class="container header-inner">
             <a class="brand" href="/" aria-label="<?= e(config('brand')) ?> – accueil">
                 <img src="<?= e(asset(config('logo'))) ?>" alt="" width="56" height="56">
-                <span class="brand-text">Figiko <small>Électricien</small></span>
+                <span class="brand-text">FiGiKO <small>Électricien</small></span>
             </a>
 
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">

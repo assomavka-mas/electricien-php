@@ -11,7 +11,7 @@ function schema_business(): array
         '@type'       => 'Electrician',
         '@id'         => url('/#business'),
         'name'        => config('owner') . ' – ' . config('brand'),
-        'alternateName' => [config('site_name'), 'Electricien Figiko'],
+        'alternateName' => [config('site_name'), 'Électricien FiGiKO'],
         'description' => config('description'),
         'url'         => url('/'),
         'logo'        => url(config('logo')),

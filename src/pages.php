@@ -78,7 +78,7 @@ return [
     ],
     'demande-un-devis/merci' => [
         'template'    => 'merci',
-        'title'       => 'Demande envoyée | Figiko Électricien',
+        'title'       => 'Demande envoyée | FiGiKO Électricien',
         'description' => 'Votre demande de devis a bien été envoyée.',
         'noindex'     => true,
     ],
@@ -93,7 +93,7 @@ return [
 
     'blog' => [
         'template'    => 'blog',
-        'title'       => 'Blog et conseils d’électricien | Figiko Électricien Charente',
+        'title'       => 'Blog et conseils d’électricien | FiGiKO Électricien Charente',
         'description' => 'Conseils et articles de William Aubert, électricien à Angoulême : mise aux normes, prises électriques, sécurité et rénovation de votre installation.',
         'crumbs'      => [['Blog', null]],
         'schema'      => ['breadcrumb'],
@@ -105,7 +105,7 @@ return [
         'template'    => 'legal',
         'content'     => 'mentions-legales',
         'h1'          => 'Mentions légales',
-        'title'       => 'Mentions légales | Figiko Électricien',
+        'title'       => 'Mentions légales | FiGiKO Électricien',
         'description' => 'Mentions légales du site de William Aubert, électricien à Garat (Charente) : éditeur, hébergement, assurances professionnelles.',
         'crumbs'      => [['Mentions légales', null]],
         'noindex'     => true,
@@ -114,7 +114,7 @@ return [
         'template'    => 'legal',
         'content'     => 'politique-de-confidentialite',
         'h1'          => 'Politique de confidentialité',
-        'title'       => 'Politique de confidentialité | Figiko Électricien',
+        'title'       => 'Politique de confidentialité | FiGiKO Électricien',
         'description' => 'Données personnelles collectées par le formulaire de devis, durée de conservation, absence de cookies et exercice de vos droits.',
         'crumbs'      => [['Politique de confidentialité', null]],
         'noindex'     => true,

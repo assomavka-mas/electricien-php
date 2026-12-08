@@ -9,7 +9,7 @@ return [
     // ordinateur local) est automatiquement en « noindex ». SITE_NOINDEX=1 bloque aussi ce domaine.
     'production_host' => 'electricien.figiko.fr',
     'site_name'   => 'Électricien Grand Angoulême et Charente',
-    'brand'       => 'Figiko Électricien',
+    'brand'       => 'FiGiKO Électricien',
     'owner'       => 'William Aubert',
     'description' => "Besoin d'un électricien qualifié ? William Aubert propose l'installation, la rénovation et le dépannage électrique pour particuliers et professionnels à Angoulême et en Charente. Devis gratuit.",
 

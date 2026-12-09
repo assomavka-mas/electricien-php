@@ -37,7 +37,7 @@ $years  = config('since') && (int) config('since') < (int) date('Y') ? config('s
                     <li><?= icon('phone') ?><a href="tel:<?= e(config('phone')) ?>"><?= e(config('phone_display')) ?></a></li>
                     <li><?= icon('mail') ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></li>
                     <li><?= icon('clock') ?><span><?= e(config('hours_days')) ?><br><?= e(config('hours_time')) ?></span></li>
-                    <li><?= icon('map') ?><span><?= e($address['city']) ?> <?= e($address['postal']) ?><br>Interventions : GrandAngoulême et Charente</span></li>
+                    <li><?= icon('map') ?><span><?= e($address['city']) ?> <?= e($address['postal']) ?><br>Interventions : Grand Angoulême et Charente</span></li>
                 </ul>
             </div>
         </div>

@@ -12,6 +12,15 @@ return [
     'brand'       => 'FiGiKO Électricien',
     'owner'       => 'William Aubert',
     'site_author' => 'Larysa MAS',
+    'site_author_url' => 'https://www.linkedin.com/in/larysa-mas-b5730094/',
+    // Année de lancement (© 2024–<année en cours>) et réseaux sociaux (icônes du pied de page, affichées si renseignées).
+    'since'  => 2024,
+    'social' => [
+        'facebook'  => 'https://www.facebook.com/william.aubert.50/',
+        'instagram' => '',
+        'youtube'   => '',
+        'linkedin'  => 'https://www.linkedin.com/in/aubert-william',
+    ],
     'description' => "Besoin d'un électricien qualifié ? William Aubert propose l'installation, la rénovation et le dépannage électrique pour particuliers et professionnels à Angoulême et en Charente. Devis gratuit.",
 
     'phone'         => '+33626425769',

@@ -418,20 +418,38 @@ p { margin: 0 0 1em; }
 .faq-item summary:hover h2 { color: var(--green); }
 .faq-answer { padding: 0 20px 6px; }
 
-/* ---------- Pied de page ---------- */
-.site-footer { background: #222; color: #bbb; font-size: .94rem; padding-top: 50px; }
-.site-footer a { color: #ddd; }
-.site-footer a:hover, .site-footer a:focus-visible { color: var(--yellow); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 30px; padding-bottom: 30px; }
-.footer-insurance { font-size: .85rem; color: #999; }
-.footer-title { color: var(--white); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .5em; }
-.footer-bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
-    border-top: 1px solid #3a3a3a; padding-top: 18px; padding-bottom: 18px; font-size: .82rem;
-}
-.footer-bottom p { margin: 0; }
-.footer-bottom ul { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+/* ---------- Pied de page : 3 colonnes sur fond sombre, bas de page sur fond blanc ---------- */
+.site-footer { font-size: .94rem; margin-top: 0; }
+.footer-main { background: #222; color: #bbb; border-top: 5px solid var(--yellow); }
+.footer-main a { color: #eee; text-decoration: none; }
+.footer-main a:hover, .footer-main a:focus-visible { color: var(--yellow); text-decoration: underline; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 36px; padding-top: 46px; padding-bottom: 36px; }
+.footer-name { font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; letter-spacing: 1px; color: var(--white); margin: 0; }
+.footer-job { color: var(--yellow); margin: 0 0 .6em; }
+.footer-insurance { font-size: .85rem; color: #999; margin: 0 0 1em; }
+.footer-title { color: var(--white); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 .8em; padding-bottom: .35em; border-bottom: 2px solid var(--yellow); display: inline-block; }
+.footer-links, .footer-contact { list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin-bottom: .45em; }
+.footer-links a::before { content: "›"; color: var(--yellow); margin-right: .45em; }
+.footer-contact li { display: flex; gap: .6em; align-items: flex-start; margin-bottom: .65em; }
+.footer-contact .icon { color: var(--yellow); margin-top: .15em; width: 1.2em; height: 1.2em; fill: currentColor; flex: none; }
+.footer-social { display: flex; gap: 10px; list-style: none; margin: 0 0 1.1em; padding: 0; }
+.footer-social li { margin: 0; }
+.footer-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: var(--white); }
+.footer-social a:hover, .footer-social a:focus-visible { background: var(--yellow); color: #222; text-decoration: none; }
+.footer-social .icon { width: 20px; height: 20px; fill: currentColor; }
+.site-footer .btn-footer { display: inline-block; padding: 14px 26px; }
+.footer-main .btn-footer:hover, .footer-main .btn-footer:focus-visible { background: var(--white); color: #222; text-decoration: none; }
+.footer-bottom { padding-top: 18px; padding-bottom: 22px; font-size: .86rem; color: var(--text); }
+.footer-bottom a { color: var(--text); text-decoration: none; }
+.footer-bottom a:hover, .footer-bottom a:focus-visible { color: var(--green); text-decoration: underline; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.2rem; }
+.footer-legal p { margin: 0; }
+.footer-legal ul { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+.footer-legal li { margin: 0; }
+.footer-credit { margin: 10px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; gap: 26px; } .footer-legal, .footer-legal ul { justify-content: center; text-align: center; } }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

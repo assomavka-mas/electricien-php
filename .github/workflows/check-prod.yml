@@ -21,6 +21,7 @@ jobs:
           curl -sS --ssl-reqd --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt" \
             || curl -sS --ssl-reqd -k --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt"
           sort "$RUNNER_TEMP/liste.txt"
+          echo "::notice title=Contenu du dossier FTP::$(sort "$RUNNER_TEMP/liste.txt" | head -60 | tr '\n' ' ')"
 
       - name: Le dossier est celui d’un site (WordPress, archive ou nouveau site)
         run: grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt"

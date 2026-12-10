@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 return [
     'sources' => [
-        'Google'     => ['note' => '5/5', 'nombre' => null, 'url' => 'https://maps.google.com/?cid=15480678696903613937'],
+        'Google'     => ['note' => '5/5', 'nombre' => 4, 'url' => 'https://maps.google.com/?cid=15480678696903613937'],
         'AlloVoisin' => ['note' => '5/5', 'nombre' => 7, 'url' => 'https://www.allovoisins.com/p/aubertevo'],
     ],
     'avis' => [

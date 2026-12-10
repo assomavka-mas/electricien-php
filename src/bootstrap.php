@@ -103,6 +103,11 @@ function dispatch(string $path): void
         return;
     }
 
+    // L'administration est commune aux sites de William : admin.figiko.com.
+    if ($path === '/admin' || str_starts_with($path, '/admin/')) {
+        redirect(config('admin_url'), 302);
+        return;
+    }
     // Aperçu d'un article envoyé par l'administration commune (admin.figiko.com).
     if (preg_match('#^/apercu/([a-f0-9]{32})/$#', $path, $m)) {
         send_preview($m[1]);

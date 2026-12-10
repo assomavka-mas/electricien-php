@@ -8,6 +8,7 @@ return [
     // Seul ce domaine est indexé par les moteurs de recherche ; toute autre adresse (sous-domaine de test,
     // ordinateur local) est automatiquement en « noindex ». SITE_NOINDEX=1 bloque aussi ce domaine.
     'production_host' => 'electricien.figiko.fr',
+    'admin_url'       => 'https://admin.figiko.com/electricien/', // administration commune des sites
     'site_name'   => 'Électricien Grand Angoulême et Charente',
     'brand'       => 'FiGiKO Électricien',
     'owner'       => 'William Aubert',

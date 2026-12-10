@@ -281,6 +281,16 @@ p { margin: 0 0 1em; }
 @media (max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Accueil : avis ---------- */
+.avis-resume { margin: -.5rem 0 2rem; font-size: 1.05rem; }
+.avis .stars { color: var(--yellow); letter-spacing: 2px; }
+.avis-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; text-align: left; }
+.avis-list li { margin: 0; display: flex; }
+@media (min-width: 900px) { .avis-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.avis-card { margin: 0; flex: 1; display: flex; flex-direction: column; gap: .6rem; padding: 22px 24px; border-radius: var(--radius); background: var(--white); color: var(--text); box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+.avis-card blockquote { margin: 0; flex: 1; font-size: .98rem; }
+.avis-card blockquote p { margin: 0; }
+.avis-name { display: block; font-weight: 700; color: var(--dark); }
+.avis-meta { display: block; font-size: .82rem; color: var(--muted); }
 .avis { padding: var(--section-pad) 0; text-align: center; }
 .testimonial { margin: 0; }
 .testimonial-avatar {

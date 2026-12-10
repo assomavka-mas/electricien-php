@@ -90,18 +90,26 @@ $maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($a
     </div>
 </section>
 
-<section class="avis bg-section" style="--bg: url('<?= e(asset('/assets/img/avis-clients.webp')) ?>')">
-    <div class="container narrow">
-        <h2 class="section-title">Avis</h2>
-        <figure class="testimonial">
-            <span class="testimonial-avatar" aria-hidden="true">LP</span>
-            <blockquote>
-                <p>Bon électricien dans la recherche de panne, intervention rapide pour pouvoir fonctionner pour ce service puis modification de l’installation le lendemain, au top ! Merci</p>
-            </blockquote>
-            <figcaption>
-                <span class="testimonial-name">Le Palace</span>
-                <span class="testimonial-job">Restaurateur</span>
-            </figcaption>
-        </figure>
+<?php $avis = require ROOT_DIR . '/src/avis.php'; ?>
+<section class="avis bg-section" style="--bg: url('<?= e(asset('/assets/img/avis-clients.webp')) ?>')" aria-labelledby="avis-titre">
+    <div class="container">
+        <h2 class="section-title" id="avis-titre">Avis clients</h2>
+        <p class="avis-resume"><span class="stars" aria-hidden="true">★★★★★</span>
+            <strong><?= e($avis['resume']['note']) ?></strong> · <?= (int) $avis['resume']['nombre'] ?> avis sur <?= e($avis['resume']['source']) ?></p>
+        <ul class="avis-list">
+<?php foreach ($avis['avis'] as $a): ?>
+            <li>
+                <figure class="avis-card">
+                    <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
+                    <blockquote><p><?= e($a['texte']) ?></p></blockquote>
+                    <figcaption>
+                        <span class="avis-name"><?= e($a['nom']) ?></span>
+                        <span class="avis-meta"><?= e($a['sujet']) ?><?= $a['date'] !== '' ? ' · ' . e(date_fr($a['date'])) : '' ?><?= $a['source'] !== '' ? ' · ' . e($a['source']) : '' ?></span>
+                    </figcaption>
+                </figure>
+            </li>
+<?php endforeach; ?>
+        </ul>
+        <p><a class="btn btn-yellow" href="<?= e($avis['resume']['url']) ?>" target="_blank" rel="noopener">Voir tous les avis sur <?= e($avis['resume']['source']) ?></a></p>
     </div>
 </section>

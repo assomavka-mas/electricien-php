@@ -1,0 +1,35 @@
+# Vérification (lecture seule) du dossier FTP du site officiel : rien n'est envoyé ni supprimé.
+# GitHub → Actions → « Vérifier le dossier du site officiel » → Run workflow.
+name: Vérifier le dossier du site officiel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lecture du dossier FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_PROD_USERNAME }}
+          FTP_PASS: ${{ secrets.FTP_PROD_PASSWORD }}
+        run: |
+          curl -sS --ssl-reqd --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt" \
+            || curl -sS --ssl-reqd -k --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt"
+          sort "$RUNNER_TEMP/liste.txt"
+
+      - name: Le dossier est celui d’un site (WordPress, archive ou nouveau site)
+        run: grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt"
+
+      - name: Ce n’est pas un dossier parent (public_html, domains, electricien)
+        run: |
+          if grep -qxE 'public_html|domains|electricien|figiko\.fr' "$RUNNER_TEMP/liste.txt"; then exit 1; fi
+
+      - name: WordPress encore en place à la racine
+        continue-on-error: true
+        run: grep -qx 'wp-config.php' "$RUNNER_TEMP/liste.txt"
+
+      - name: Ancien WordPress rangé dans _ancien-wordpress
+        continue-on-error: true
+        run: grep -qx '_ancien-wordpress' "$RUNNER_TEMP/liste.txt"

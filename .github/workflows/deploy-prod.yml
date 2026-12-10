@@ -1,0 +1,73 @@
+# Mise en ligne du SITE OFFICIEL (electricien.figiko.fr) par FTP : uniquement à la main.
+# GitHub → Actions → « Déploiement SITE OFFICIEL » → Run workflow, puis taper electricien.figiko.fr pour confirmer.
+# Jamais automatique : un push ne met à jour que la version de test (deploy-dev.yml).
+# Secrets du dépôt : FTP_SERVER, FTP_PROD_USERNAME, FTP_PROD_PASSWORD.
+# Le compte FTP « officiel » pointe sur domains/figiko.fr/public_html/electricien (dossier du sous-domaine).
+name: Déploiement SITE OFFICIEL (FTP, manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Tapez electricien.figiko.fr pour confirmer la mise en ligne du site officiel'
+        required: true
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérification de la confirmation
+        if: github.event.inputs.confirmation != 'electricien.figiko.fr'
+        run: |
+          echo "Confirmation incorrecte : rien n'est envoyé."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Envoi des fichiers sur electricien.figiko.fr
+        id: envoi
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_PROD_USERNAME }}
+          password: ${{ secrets.FTP_PROD_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: ./
+          # Jamais touchés sur le serveur : données du site (base, clés, photos envoyées) et fichiers techniques.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            storage/**
+            public/uploads/**
+            README.md
+
+      # Connexion FTP coupée (arrive parfois chez Hostinger) : une seconde tentative, 30 s plus tard.
+      - name: Attente avant nouvelle tentative
+        if: steps.envoi.outcome == 'failure'
+        run: sleep 30
+
+      - name: Nouvelle tentative d’envoi sur electricien.figiko.fr
+        if: steps.envoi.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_PROD_USERNAME }}
+          password: ${{ secrets.FTP_PROD_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: ./
+          # Jamais touchés sur le serveur : données du site (base, clés, photos envoyées) et fichiers techniques.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            storage/**
+            public/uploads/**
+            README.md

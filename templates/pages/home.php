@@ -90,26 +90,43 @@ $maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($a
     </div>
 </section>
 
-<?php $avis = require ROOT_DIR . '/src/avis.php'; ?>
+<?php
+$avis = require ROOT_DIR . '/src/avis.php';
+// Date d'un avis : « 23 juillet 2026 », ou « janvier 2026 » quand seul le mois est connu (Google).
+$avis_date = function (string $date): string {
+    if (preg_match('/^\d{4}-\d{2}$/', $date)) {
+        return preg_replace('/^\d+ /', '', date_fr($date . '-01'));
+    }
+    return $date !== '' ? date_fr($date) : '';
+};
+?>
 <section class="avis bg-section" style="--bg: url('<?= e(asset('/assets/img/avis-clients.webp')) ?>')" aria-labelledby="avis-titre">
     <div class="container">
         <h2 class="section-title" id="avis-titre">Avis clients</h2>
         <p class="avis-resume"><span class="stars" aria-hidden="true">★★★★★</span>
-            <strong><?= e($avis['resume']['note']) ?></strong> · <?= (int) $avis['resume']['nombre'] ?> avis sur <?= e($avis['resume']['source']) ?></p>
+<?php $parts = []; foreach ($avis['sources'] as $name => $src) {
+    $parts[] = '<strong>' . e($src['note']) . '</strong> sur ' . e($name) . ($src['nombre'] ? ' (' . (int) $src['nombre'] . ' avis)' : '');
+} ?>
+            <?= implode(' · ', $parts) ?></p>
         <ul class="avis-list">
-<?php foreach ($avis['avis'] as $a): ?>
+<?php foreach (array_filter($avis['avis'], fn ($a) => $a['afficher']) as $a):
+    $meta = array_filter([$a['sujet'], $avis_date($a['date']), $a['source'] !== '' ? 'avis ' . $a['source'] : '']); ?>
             <li>
                 <figure class="avis-card">
                     <span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span>
                     <blockquote><p><?= e($a['texte']) ?></p></blockquote>
                     <figcaption>
                         <span class="avis-name"><?= e($a['nom']) ?></span>
-                        <span class="avis-meta"><?= e($a['sujet']) ?><?= $a['date'] !== '' ? ' · ' . e(date_fr($a['date'])) : '' ?><?= $a['source'] !== '' ? ' · ' . e($a['source']) : '' ?></span>
+                        <span class="avis-meta"><?= e(implode(' · ', $meta)) ?></span>
                     </figcaption>
                 </figure>
             </li>
 <?php endforeach; ?>
         </ul>
-        <p><a class="btn btn-yellow" href="<?= e($avis['resume']['url']) ?>" target="_blank" rel="noopener">Voir tous les avis sur <?= e($avis['resume']['source']) ?></a></p>
+        <p class="avis-links">
+<?php foreach ($avis['sources'] as $name => $src): ?>
+            <a class="btn btn-yellow" href="<?= e($src['url']) ?>" target="_blank" rel="noopener">Voir les avis <?= e($name) ?></a>
+<?php endforeach; ?>
+        </p>
     </div>
 </section>

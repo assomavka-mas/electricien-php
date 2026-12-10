@@ -291,6 +291,7 @@ p { margin: 0 0 1em; }
 .avis-card blockquote p { margin: 0; }
 .avis-name { display: block; font-weight: 700; color: var(--dark); }
 .avis-meta { display: block; font-size: .82rem; color: var(--muted); }
+.avis-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
 .avis { padding: var(--section-pad) 0; text-align: center; }
 .testimonial { margin: 0; }
 .testimonial-avatar {

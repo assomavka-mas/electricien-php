@@ -8,24 +8,22 @@ $GLOBALS['config']    = require __DIR__ . '/config.php';
 $GLOBALS['pages']     = require __DIR__ . '/pages.php';
 $GLOBALS['redirects'] = require __DIR__ . '/redirects.php';
 $GLOBALS['faq']       = require __DIR__ . '/faq.php';
-$GLOBALS['posts']     = require __DIR__ . '/posts.php';
-
-// Chaque article devient une page /blog/<slug>/ ; ses anciennes adresses WordPress redirigent vers elle.
-foreach ($GLOBALS['posts'] as $post_slug => $post) {
-    $GLOBALS['pages']['blog/' . $post_slug] = $post + [
-        'template' => 'post',
-        'content'  => $post_slug,
-        'schema'   => ['breadcrumb', 'article'],
-        'crumbs'   => [['Blog', '/blog/'], [$post['h1'], null]],
-        'og_type'  => 'article',
-    ];
-    foreach ($post['old_urls'] ?? [] as $old) {
-        $GLOBALS['redirects'][$old] = '/blog/' . $post_slug . '/';
-    }
-}
 
 require __DIR__ . '/seo.php';
 require __DIR__ . '/form.php';
+require __DIR__ . '/db.php';
+
+// Articles du blog (base storage/site.sqlite, modifiables depuis l'administration commune) :
+// chaque article devient une page /blog/<slug>/ ; ses anciennes adresses redirigent vers elle.
+$GLOBALS['posts'] = published_posts();
+foreach ($GLOBALS['posts'] as $post_slug => $post) {
+    $GLOBALS['pages']['blog/' . $post_slug] = post_page($post_slug, $post);
+    // Anciennes adresses : celles de WordPress (/<ancienne>/) et celles d'un article renommé (/blog/<ancienne>/).
+    foreach ($post['old_urls'] as $old) {
+        $GLOBALS['redirects'][$old] ??= '/blog/' . $post_slug . '/';
+        $GLOBALS['redirects']['blog/' . $old] ??= '/blog/' . $post_slug . '/';
+    }
+}
 
 function config(string $key): mixed
 {
@@ -102,6 +100,12 @@ function dispatch(string $path): void
     }
     if ($path === '/robots.txt') {
         send_robots();
+        return;
+    }
+
+    // Aperçu d'un article envoyé par l'administration commune (admin.figiko.com).
+    if (preg_match('#^/apercu/([a-f0-9]{32})/$#', $path, $m)) {
+        send_preview($m[1]);
         return;
     }
 

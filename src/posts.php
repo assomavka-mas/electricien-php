@@ -1,5 +1,5 @@
 <?php
-// Articles du blog : adresse /blog/<slug>/, contenu dans templates/posts/<slug>.php.
+// Articles d'origine du blog : importés une seule fois dans la base (src/db.php), puis modifiés depuis l'administration commune.
 // Du plus récent au plus ancien.
 declare(strict_types=1);
 

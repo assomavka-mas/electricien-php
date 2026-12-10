@@ -5,3 +5,5 @@
 # Données générées par le site (clé secrète, limitation anti-spam) : jamais dans Git
 storage/*
 !storage/.htaccess
+# Photos envoyées depuis l’administration : propres à chaque site (production / test), jamais dans Git
+public/uploads/

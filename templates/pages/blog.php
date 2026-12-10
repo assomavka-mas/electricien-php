@@ -5,11 +5,11 @@
     <div class="container">
         <p class="prose lead-text">Les conseils de William Aubert, électricien à Angoulême, pour une installation électrique sûre et conforme.</p>
         <ul class="post-grid">
-<?php foreach ($GLOBALS['posts'] as $slug => $post): ?>
+<?php foreach ($GLOBALS['posts'] as $slug => $post): [$img_w, $img_h] = image_size($post['image']); ?>
             <li>
                 <article class="post-card">
                     <a href="/blog/<?= e($slug) ?>/" class="post-card-link">
-                        <img src="<?= e(asset('/assets/img/' . $post['image'] . '.webp')) ?>" alt="" width="<?= $post['image_size'][0] ?>" height="<?= $post['image_size'][1] ?>" loading="lazy" decoding="async">
+                        <img src="<?= e(asset($post['image'])) ?>" alt="" width="<?= $img_w ?>" height="<?= $img_h ?>" loading="lazy" decoding="async">
                         <div class="post-card-body">
                             <time datetime="<?= e($post['date']) ?>"><?= e(date_fr($post['date'])) ?></time>
                             <h2><?= e($post['h1']) ?></h2>

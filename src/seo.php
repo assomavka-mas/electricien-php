@@ -86,7 +86,7 @@ function schema_article(array $page): array
         '@type'            => 'BlogPosting',
         'headline'         => $page['h1'],
         'description'      => $page['description'],
-        'image'            => url('/assets/img/' . $page['image'] . '.webp'),
+        'image'            => url($page['image']),
         'datePublished'    => $page['date'],
         'dateModified'     => $page['updated'] ?? $page['date'],
         'inLanguage'       => 'fr-FR',
@@ -161,13 +161,12 @@ function send_sitemap(): void
         // Date de modification : fichier du texte (service, article) ou, à défaut, gabarit de la page.
         $file = match ($page['template']) {
             'service' => ROOT_DIR . '/templates/services/' . $page['content'] . '.php',
-            'post'    => ROOT_DIR . '/templates/posts/' . $page['content'] . '.php',
             'faq'     => ROOT_DIR . '/src/faq.php',
             default   => ROOT_DIR . '/templates/pages/' . $page['template'] . '.php',
         };
         echo "  <url>\n";
         echo '    <loc>', e(url(page_path((string) $slug))), "</loc>\n";
-        echo '    <lastmod>', date('Y-m-d', filemtime($file)), "</lastmod>\n";
+        echo '    <lastmod>', $page['template'] === 'post' ? e($page['updated']) : date('Y-m-d', filemtime($file)), "</lastmod>\n";
         echo '    <priority>', e($page['priority'] ?? '0.7'), "</priority>\n";
         echo "  </url>\n";
     }

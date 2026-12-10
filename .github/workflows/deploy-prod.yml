@@ -36,7 +36,7 @@ jobs:
           curl -sS --ssl-reqd --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt" \
             || curl -sS --ssl-reqd -k --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/" > "$RUNNER_TEMP/liste.txt"
           sort "$RUNNER_TEMP/liste.txt"
-          grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt" || { echo "Ce dossier ne ressemble pas au site électricien : rien n'est envoyé."; exit 1; }
+          { grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt" || ! grep -qvxE '\.|\.\.|default\.php|index\.html|index\.php|\.htaccess|\.user\.ini' "$RUNNER_TEMP/liste.txt"; } || { echo "Ce dossier ne ressemble pas au site électricien : rien n'est envoyé."; exit 1; }
           if grep -qxE 'public_html|domains|electricien|figiko\.fr' "$RUNNER_TEMP/liste.txt"; then echo "Dossier parent : rien n'est envoyé."; exit 1; fi
 
       - uses: actions/checkout@v4

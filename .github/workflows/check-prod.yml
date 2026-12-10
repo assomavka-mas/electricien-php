@@ -23,8 +23,9 @@ jobs:
           sort "$RUNNER_TEMP/liste.txt"
           echo "::notice title=Contenu du dossier FTP::$(sort "$RUNNER_TEMP/liste.txt" | head -60 | tr '\n' ' ')"
 
-      - name: Le dossier est celui d’un site (WordPress, archive ou nouveau site)
-        run: grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt"
+      - name: Le dossier est celui du site (WordPress, nouveau site, ou dossier neuf de Hostinger)
+        run: |
+          { grep -qxE 'wp-config\.php|_ancien-wordpress|src' "$RUNNER_TEMP/liste.txt" || ! grep -qvxE '\.|\.\.|default\.php|index\.html|index\.php|\.htaccess|\.user\.ini' "$RUNNER_TEMP/liste.txt"; }
 
       - name: Ce n’est pas un dossier parent (public_html, domains, electricien)
         run: |

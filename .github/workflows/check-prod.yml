@@ -1,8 +1,11 @@
 # Vérification (lecture seule) du dossier FTP du site officiel : rien n'est envoyé ni supprimé.
-# GitHub → Actions → « Vérifier le dossier du site officiel » → Run workflow.
+# Lancée automatiquement quand ce fichier change, ou GitHub → Actions → Run workflow.
 name: Vérifier le dossier du site officiel
 
 on:
+  push:
+    branches: [claude/clever-ramanujan-kcwng5]
+    paths: ['.github/workflows/check-prod.yml']
   workflow_dispatch:
 
 jobs:

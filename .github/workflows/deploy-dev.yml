@@ -1,12 +1,11 @@
-# Mise en ligne automatique de la version de test (dev-electricien.figiko.fr) par FTP.
-# À chaque push sur la branche de travail, seuls les fichiers modifiés sont envoyés.
+# Mise en ligne de la version de test (dev-electricien.figiko.fr) par FTP, à la main uniquement.
 # Les identifiants FTP sont des secrets du dépôt (Settings → Secrets and variables → Actions) :
 # FTP_SERVER, FTP_USERNAME, FTP_PASSWORD. Le compte FTP pointe sur la racine du sous-domaine.
 name: Déploiement test (FTP)
 
+# Le site officiel est en ligne depuis le 11/12/2026 : la version de test n'est plus mise à jour automatiquement
+# (lancement manuel possible si le sous-domaine de test existe encore).
 on:
-  push:
-    branches: [claude/clever-ramanujan-kcwng5]
   workflow_dispatch:
 
 concurrency:

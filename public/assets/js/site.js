@@ -27,3 +27,25 @@
     var alert = document.getElementById('form-alert');
     if (alert) alert.focus();
 })();
+
+// Avis clients : défilement avec les flèches (une carte à la fois), flèches grisées aux extrémités.
+document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var list = box.querySelector('.avis-list');
+    var prev = box.querySelector('.avis-prev');
+    var next = box.querySelector('.avis-next');
+    function update() {
+        prev.disabled = list.scrollLeft <= 2;
+        next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    }
+    box.addEventListener('click', function (event) {
+        var button = event.target.closest('.avis-arrow');
+        if (!button) return;
+        var card = list.querySelector('li');
+        var step = card ? card.getBoundingClientRect().width + 20 : list.clientWidth;
+        list.scrollBy({ left: step * parseInt(button.getAttribute('data-dir'), 10), behavior: 'smooth' });
+    });
+    list.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+});
+

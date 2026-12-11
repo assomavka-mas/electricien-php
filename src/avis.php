@@ -3,7 +3,7 @@
 // - le profil AlloVoisin de William : https://www.allovoisins.com/p/aubertevo
 // - sa fiche Google (Aubert William électricité Angoulême).
 // Pour ajouter un avis : copier un bloc. 'date' : AAAA-MM-JJ, ou AAAA-MM si Google n'indique que le mois.
-// 'afficher' => false : l'avis est gardé ici mais n'apparaît pas sur le site (6 avis affichés, c'est l'idéal).
+// 'afficher' => false : l'avis est gardé ici mais n'apparaît pas sur le site. Les avis défilent avec les flèches.
 declare(strict_types=1);
 
 return [
@@ -24,11 +24,11 @@ return [
             'texte' => 'William est très professionnel, intervention rapide et efficace. Je recommande fortement.'],
         ['nom' => 'Julie M.', 'date' => '2026-06-08', 'source' => 'AlloVoisin', 'sujet' => 'Installation électrique', 'afficher' => true,
             'texte' => 'J’étais très contente avec son travail et je lui contacterai sans délai si j’ai besoin d’une autre chose électrique.'],
-        ['nom' => 'Habi S.', 'date' => '2026-08-10', 'source' => 'AlloVoisin', 'sujet' => 'Installation électrique', 'afficher' => false,
+        ['nom' => 'Habi S.', 'date' => '2026-08-10', 'source' => 'AlloVoisin', 'sujet' => 'Installation électrique', 'afficher' => true,
             'texte' => 'Top, merci beaucoup.'],
-        ['nom' => 'Brigitte C.', 'date' => '2026-03-31', 'source' => 'AlloVoisin', 'sujet' => 'Installation électrique', 'afficher' => false,
+        ['nom' => 'Brigitte C.', 'date' => '2026-03-31', 'source' => 'AlloVoisin', 'sujet' => 'Installation électrique', 'afficher' => true,
             'texte' => 'Je suis très satisfaite du travail réalisé.'],
-        ['nom' => 'Le Palace', 'date' => '', 'source' => '', 'sujet' => 'Restaurateur', 'afficher' => false,
+        ['nom' => 'Le Palace', 'date' => '', 'source' => '', 'sujet' => 'Restaurateur', 'afficher' => true,
             'texte' => 'Bon électricien dans la recherche de panne, intervention rapide pour pouvoir fonctionner pour ce service puis modification de l’installation le lendemain, au top ! Merci'],
     ],
 ];

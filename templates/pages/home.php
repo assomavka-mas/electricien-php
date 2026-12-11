@@ -108,7 +108,9 @@ $avis_date = function (string $date): string {
     $parts[] = '<strong>' . e($src['note']) . '</strong> sur ' . e($name) . ($src['nombre'] ? ' (' . (int) $src['nombre'] . ' avis)' : '');
 } ?>
             <?= implode(' · ', $parts) ?></p>
-        <ul class="avis-list">
+        <div class="avis-carousel" data-carousel>
+            <button type="button" class="avis-arrow avis-prev" data-dir="-1" aria-label="Avis précédents">‹</button>
+            <ul class="avis-list" tabindex="0" aria-label="Avis clients, faire défiler">
 <?php foreach (array_filter($avis['avis'], fn ($a) => $a['afficher']) as $a):
     $meta = array_filter([$a['sujet'], $avis_date($a['date']), $a['source'] !== '' ? 'avis ' . $a['source'] : '']); ?>
             <li>
@@ -122,7 +124,9 @@ $avis_date = function (string $date): string {
                 </figure>
             </li>
 <?php endforeach; ?>
-        </ul>
+            </ul>
+            <button type="button" class="avis-arrow avis-next" data-dir="1" aria-label="Avis suivants">›</button>
+        </div>
         <p class="avis-links">
 <?php foreach ($avis['sources'] as $name => $src): ?>
             <a class="btn btn-yellow" href="<?= e($src['url']) ?>" target="_blank" rel="noopener">Voir les avis <?= e($name) ?></a>

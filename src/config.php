@@ -30,7 +30,7 @@ return [
 
     // Formulaire de devis : destinataire des demandes et adresse d'expédition.
     // Chez Hostinger, l'expéditeur doit être une boîte e-mail existante du domaine (à créer dans hPanel).
-    'mail_to'   => getenv('MAIL_TO') ?: 'william.aubert.evo@gmail.com',
+    'mail_to'   => getenv('MAIL_TO') ?: 'contact@figiko.fr',   // boîte Hostinger ; les redirections se règlent dans hPanel
     'mail_from' => getenv('MAIL_FROM') ?: 'contact@figiko.fr',
 
     'address' => [

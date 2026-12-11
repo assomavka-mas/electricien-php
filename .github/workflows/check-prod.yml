@@ -1,4 +1,4 @@
-# Vérification (lecture seule) du dossier FTP du site officiel : rien n'est envoyé ni supprimé.
+# Vérification (lecture seule) du dossier FTP du site officiel : rien n'est envoyé ni supprimé. Dossier : domains/electricien.figiko.fr/public_html.
 # Lancée automatiquement quand ce fichier change, ou GitHub → Actions → Run workflow.
 name: Vérifier le dossier du site officiel
 

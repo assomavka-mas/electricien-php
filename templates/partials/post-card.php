@@ -1,5 +1,5 @@
-<?php /** @var string $slug (clé pages.php, ex. "blog/mon-article") @var array $post */ ?>
-<article class="post-card">
+<?php /** @var string $slug (clé pages.php, ex. "blog/mon-article") @var array $post @var bool $featured */ ?>
+<article class="post-card<?= !empty($featured) ? ' post-card--featured' : '' ?>">
     <a href="<?= e(page_path($slug)) ?>" class="post-card-link">
         <img src="<?= e(asset($post['image'])) ?>" alt="" loading="lazy" decoding="async">
         <div class="post-card-body">

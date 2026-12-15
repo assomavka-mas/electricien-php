@@ -492,6 +492,7 @@ p { margin: 0 0 1em; }
 .prose .pic { margin: 1.2em 0; }
 .prose .pic img { border-radius: 8px; margin: 0 auto; }
 .prose .pic figcaption { margin-top: .4em; font-size: .88rem; text-align: center; color: var(--muted); }
+.prose .sans-legende figcaption { display: none; }
 .prose .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, 3vw, 32px); align-items: start; margin: 1.2em 0; }
 .prose .split > div > :first-child { margin-top: 0; }
 .prose .split .pic { margin: 0; }
